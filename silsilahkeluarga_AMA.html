@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pohon Keluarga - Silsilah Nabiyyuna Muhammad SAW</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .tree-line {
+            position: relative;
+        }
+        .tree-line::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #10b981, #059669);
+        }
+        .tree-node {
+            position: relative;
+            padding-left: 50px;
+            margin: 8px 0;
+        }
+        .tree-node::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            width: 20px;
+            height: 2px;
+            background: linear-gradient(to right, #10b981, #059669);
+        }
+        .tree-node::after {
+            content: '';
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            width: 6px;
+            height: 6px;
+            background: #10b981;
+            border-radius: 50%;
+            transform: translateY(-50%);
+            box-shadow: 0 0 0 3px white, 0 0 0 4px #10b981;
+        }
+        .generation-marker {
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-left: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .prophet-name {
+            background: linear-gradient(135deg, #dc2626, #ef4444);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: bold;
+            text-align: center;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+            border: 3px solid #fbbf24;
+        }
+        .sayyid-name {
+            background: linear-gradient(135deg, #059669, #10b981);
+            color: white;
+        }
+        .sultan-name {
+            background: linear-gradient(135deg, #7c3aed, #8b5cf6);
+            color: white;
+        }
+        .syeikh-name {
+            background: linear-gradient(135deg, #ea580c, #f97316);
+            color: white;
+        }
+        .current-name {
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            color: white;
+            font-weight: bold;
+            border: 2px solid #fbbf24;
+        }
+        .name-card {
+            padding: 10px 16px;
+            border-radius: 8px;
+            margin: 4px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .name-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .scroll-indicator {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.9);
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            font-size: 0.8rem;
+            color: #374151;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-green-50 to-yellow-50 min-h-screen font-sans">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-4">🌳 Pohon Keluarga</h1>
+            <h2 class="text-2xl text-gray-600 mb-2">Silsilah Keturunan</h2>
+            <div class="prophet-name text-xl">
+                ﷺ Nabiyyuna Muhammad Rasulullah ﷺ
+            </div>
+            <p class="text-gray-500 mt-4">Silsilah dari Rasulullah SAW hingga Ahmad Maulana Alamsyah</p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg p-6 tree-line">
+            <div class="tree-node">
+                <div class="name-card sayyid-name">
+                    <strong>Sayyidah Fathimah Az-Zahra</strong>
+                    <span class="generation-marker">Gen 1</span>
+                    <div class="text-sm opacity-90 mt-1">Putri Rasulullah SAW</div>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card sayyid-name">
+                    <strong>Sayyidina Husain Ahlul Jannah</strong>
+                    <span class="generation-marker">Gen 2</span>
+                    <div class="text-sm opacity-90 mt-1">Cucu Rasulullah SAW</div>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card sayyid-name">
+                    <strong>Sayyid Ali Zainal Abidin As-Sajjad</strong>
+                    <span class="generation-marker">Gen 3</span>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card sayyid-name">
+                    <strong>Sayyid Ja'far As-Shodiq</strong>
+                    <span class="generation-marker">Gen 4</span>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card sayyid-name">
+                    <strong>Sayyid Ali Al Uraidhi</strong>
+                    <span class="generation-marker">Gen 5</span>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card sayyid-name">
+                    <strong>Sayyid Muhammad An-Naqib</strong>
+                    <span class="generation-marker">Gen 6</span>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card sayyid-name">
+                    <strong>Sayyid Isa Ar-Rumi</strong>
+                    <span class="generation-marker">Gen 7</span>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card sayyid-name">
+                    <strong>Sayyid Ahmad Al-Muhajir</strong>
+                    <span class="generation-marker">Gen 8</span>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card sayyid-name">
+                    <strong>Sayyid Ubaydillah</strong>
+                    <span class="generation-marker">Gen 9</span>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card sayyid-name">
+                    <strong>Sayyid Alwy</strong>
+                    <span class="generation-marker">Gen 10</span>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card sayyid-name">
+                    <strong>Sayyid Muhammad</strong>
+                    <span class="generation-marker">Gen 11</span>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card sayyid-name">
+                    <strong>Sayyid Alwy</strong>
+                    <span class="generation-marker">Gen 12</span>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card sayyid-name">
+                    <strong>Sayyid Ali Khali' Qasam</strong>
+                    <span class="generation-marker">Gen 13</span>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card sayyid-name">
+                    <strong>Sayyid Muhammad Shohibul Mirbath</strong>
+                    <span class="generation-marker">Gen 14</span>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card sayyid-name">
+                    <strong>Sayyid Alwy Ammul Faqih</strong>
+                    <span class="generation-marker">Gen 15</span>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card sayyid-name">
+                    <strong>Sayyid Abdul Malik Azmatkhan</strong>
+                    <span class="generation-marker">Gen 16</span>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card sayyid-name">
+                    <strong>Syarif Amir Abdullah</strong>
+                    <span class="generation-marker">Gen 17</span>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card sayyid-name">
+                    <strong>Syarif Ahmad Syah Jalal</strong>
+                    <span class="generation-marker">Gen 18</span>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card sayyid-name">
+                    <strong>Syarif Jamaluddin Husein</strong>
+                    <span class="generation-marker">Gen 19</span>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card sayyid-name">
+                    <strong>Syarif Ali Nurul Alam</strong>
+                    <span class="generation-marker">Gen 20</span>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card sayyid-name">
+                    <strong>Syarif Abdullah Umdatuddin</strong>
+                    <span class="generation-marker">Gen 21</span>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card syeikh-name">
+                    <strong>Syeikh Syarif Hidayatullah (Sunan Gunung Jati Cirebon)</strong>
+                    <span class="generation-marker">Gen 22</span>
+                    <div class="text-sm opacity-90 mt-1">Wali Songo</div>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card sultan-name">
+                    <strong>Sultan Maulana Hasanuddin (Banten)</strong>
+                    <span class="generation-marker">Gen 23</span>
+                    <div class="text-sm opacity-90 mt-1">Sultan Banten</div>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card sultan-name">
+                    <strong>Sultan Maulana Yusuf</strong>
+                    <span class="generation-marker">Gen 24</span>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card sultan-name">
+                    <strong>Sultan Maulana Muhammad</strong>
+                    <span class="generation-marker">Gen 25</span>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card sultan-name">
+                    <strong>Sultan Abul Mafakhir</strong>
+                    <span class="generation-marker">Gen 26</span>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card sultan-name">
+                    <strong>Sultan Abul Ma'ali</strong>
+                    <span class="generation-marker">Gen 27</span>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card sultan-name">
+                    <strong>Sultan Abul Fath Abul Fatih (Maulana Tirtayasa)</strong>
+                    <span class="generation-marker">Gen 28</span>
+                    <div class="text-sm opacity-90 mt-1">Sultan Banten Terkenal</div>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card sultan-name">
+                    <strong>Maulana Mansyuruddin (Abdul Qahar)</strong>
+                    <span class="generation-marker">Gen 29</span>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card bg-purple-100 text-purple-800">
+                    <strong>Pangeran Kesatrian</strong>
+                    <span class="generation-marker">Gen 30</span>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card bg-indigo-100 text-indigo-800">
+                    <strong>Tubagus Buang</strong>
+                    <span class="generation-marker">Gen 31</span>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card bg-indigo-100 text-indigo-800">
+                    <strong>Tubagus Abdul Majid</strong>
+                    <span class="generation-marker">Gen 32</span>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card bg-indigo-100 text-indigo-800">
+                    <strong>Tubagus Abdurrazaq</strong>
+                    <span class="generation-marker">Gen 33</span>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card bg-indigo-100 text-indigo-800">
+                    <strong>Tubagus Musarrijal</strong>
+                    <span class="generation-marker">Gen 34</span>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card bg-indigo-100 text-indigo-800">
+                    <strong>Tubagus Qasen</strong>
+                    <span class="generation-marker">Gen 35</span>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card bg-teal-100 text-teal-800">
+                    <strong>Gede Abu</strong>
+                    <span class="generation-marker">Gen 36</span>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card bg-green-100 text-green-800">
+                    <strong>Rofesin</strong>
+                    <span class="generation-marker">Gen 37</span>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card bg-blue-100 text-blue-800">
+                    <strong>Muhammad</strong>
+                    <span class="generation-marker">Gen 38</span>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card bg-yellow-100 text-yellow-800">
+                    <strong>Amir Hamzah</strong>
+                    <span class="generation-marker">Gen 39</span>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card bg-orange-100 text-orange-800">
+                    <strong>Muhammad Tasyhar</strong>
+                    <span class="generation-marker">Gen 40</span>
+                </div>
+            </div>
+
+            <div class="tree-node">
+                <div class="name-card current-name">
+                    <strong>Ahmad Maulana Alamsyah</strong>
+                    <span class="generation-marker">Gen 41</span>
+                    <div class="text-sm opacity-90 mt-1">⭐ Generasi Saat Ini</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-8 bg-white rounded-xl shadow-lg p-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">📊 Ringkasan Silsilah</h3>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="bg-gradient-to-r from-red-50 to-red-100 p-4 rounded-lg">
+                    <div class="text-red-800 font-semibold">Total Generasi</div>
+                    <div class="text-2xl font-bold text-red-600">41 Generasi</div>
+                    <div class="text-sm text-red-600">Dari Rasulullah SAW</div>
+                </div>
+                <div class="bg-gradient-to-r from-green-50 to-green-100 p-4 rounded-lg">
+                    <div class="text-green-800 font-semibold">Periode Sejarah</div>
+                    <div class="text-lg font-bold text-green-600">1400+ Tahun</div>
+                    <div class="text-sm text-green-600">Silsilah Keturunan</div>
+                </div>
+            </div>
+            
+            <div class="mt-6">
+                <h4 class="font-semibold text-gray-700 mb-3">Legenda Warna:</h4>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-sm">
+                    <div class="flex items-center gap-2">
+                        <div class="w-4 h-4 bg-gradient-to-r from-red-500 to-red-600 rounded"></div>
+                        <span>Rasulullah SAW</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-4 h-4 bg-gradient-to-r from-green-500 to-green-600 rounded"></div>
+                        <span>Sayyid/Syarif</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-4 h-4 bg-gradient-to-r from-purple-500 to-purple-600 rounded"></div>
+                        <span>Sultan</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-4 h-4 bg-gradient-to-r from-blue-500 to-blue-600 rounded"></div>
+                        <span>Generasi Saat Ini</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <div class="text-xs">📜 Scroll untuk melihat</div>
+            <div class="text-xs">seluruh silsilah</div>
+        </div>
+    </div>
+
+    <script>
+        // Add smooth scrolling and hover effects
+        document.querySelectorAll('.name-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.transform = 'scale(1.02)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            });
+        });
+
+        // Auto-scroll indicator
+        let scrollIndicator = document.querySelector('.scroll-indicator');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                scrollIndicator.style.opacity = '0.7';
+            } else {
+                scrollIndicator.style.opacity = '1';
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9810433f55bca110',t:'MTc1ODE5MjQyMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
